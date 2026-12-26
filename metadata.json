@@ -1,0 +1,6 @@
+{
+  "name": "WeighLedger",
+  "description": "Digital weighbridge slip generator with dual sprocket-hole margins, live calculations, PNG export, and persistent record history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

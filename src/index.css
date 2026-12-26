@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f6f7f9;
+    color: #0f172a;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  body:has(#printable-slip-modal-area) #printable-slip-modal-area,
+  body:has(#printable-slip-modal-area) #printable-slip-modal-area *,
+  body:not(:has(#printable-slip-modal-area)) #printable-slip-area,
+  body:not(:has(#printable-slip-modal-area)) #printable-slip-area * {
+    visibility: visible !important;
+  }
+  body:has(#printable-slip-modal-area) #printable-slip-modal-area,
+  body:not(:has(#printable-slip-modal-area)) #printable-slip-area {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    padding: 16mm !important;
+  }
+  #printable-slip-area img,
+  #printable-slip-area canvas,
+  #printable-slip-modal-area img {
+    max-width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
